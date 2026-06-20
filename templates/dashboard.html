@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏦 ATM Dashboard</h1>
+
+    <div class="welcome">
+        Welcome 👋
+    </div>
+
+    <div class="card">
+
+        <button onclick="location.href='/balance'">
+            💰 Check Balance
+        </button>
+
+        <button onclick="location.href='/transaction'">
+            📜 Transaction History
+        </button>
+
+        <button onclick="alert('Withdraw feature coming soon!')">
+            💸 Withdraw
+        </button>
+
+        <button onclick="alert('Deposit feature coming soon!')">
+            💵 Deposit
+        </button>
+
+        <button class="logout"
+                onclick="location.href='/'">
+            🚪 Logout
+        </button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

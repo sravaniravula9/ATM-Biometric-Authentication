@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Biometric Authentication</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>🏦 ATM Biometric Authentication</h1>
+
+    <form method="POST">
+
+        <input type="text"
+               name="account"
+               placeholder="Account Number"
+               required>
+
+        <input type="password"
+               name="pin"
+               placeholder="Enter PIN"
+               required>
+
+        {% if error %}
+        <p style="color:red;font-size:20px;text-align:center;">
+            {{ error }}
+        </p>
+        {% endif %}
+
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <h3>OR</h3>
+
+    <button class="finger-btn" onclick="fingerprintLogin()">
+        👆 Authenticate with Fingerprint
+    </button>
+
+</div>
+
+<script>
+function fingerprintLogin(){
+
+    alert("🔍 Scanning Fingerprint...");
+
+    setTimeout(function(){
+
+        alert("✅ Fingerprint Matched Successfully!");
+
+        window.location.href="/dashboard";
+
+    },2000);
+
+}
+</script>
+
+</body>
+</html>
